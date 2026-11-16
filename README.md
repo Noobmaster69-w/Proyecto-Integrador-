@@ -7,6 +7,9 @@ Proyecto Integrador de Tercer Nivel enfocado en el desarrollo de un Chat Empresa
 - **Tablero de Tareas (Kanban):** https://github.com/users/itsAndy35/projects/1
 - **Video de Presentación - Fase 1:** [https://drive.google.com/file/d/1PorpYnaaEdJFoHKHZBURUW5P05MF2tj_/view?usp=sharing]
 - **Fase2:** https://drive.google.com/file/d/15vcYOiJAqyRGVPb4NOQ1nuH6DS0uOpMI/view
+- **Fase3:** Diseño de Arquitectura, Componentes y Plan de Pruebas (POO)
+- *Documento de Diseño* :https://drive.google.com/file/d/1G5L8V9ciZIkvMMsXZX6jOK64G2mueSX0/view?usp=sharing
+- *Diagramas Editables junto con el documento del diseño* :https://github.com/Noobmaster69-w/Proyecto-Integrador-/tree/main/docs
 
 ## Estructura del Repositorio
 - `/docs`: Documentación técnica de las fases, diagramas UML y reportes.

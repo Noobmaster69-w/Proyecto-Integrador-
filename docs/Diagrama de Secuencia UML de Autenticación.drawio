@@ -1,0 +1,335 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Página-1" id="5ME9v_wQdjtJl_YgU_uK">
+    <mxGraphModel dx="2829" dy="1742" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject label="" mermaidData="{&#xa;  &quot;data&quot;: &quot;sequenceDiagram\n    actor U as Usuario (Empleado/Admin)\n    participant C as Cliente Go (UIApp/ClienteChat)\n    participant S as Servidor Go (ServidorChat/ClienteAuth)\n    participant F as Servicio FastAPI (:8000)\n\n    Note over U,F: 1, 2 y 3. Flujo de Inicio de Sesion (La app Go nunca guarda la contrasena)\n    U-&gt;&gt;C: Ingresa usuario y contrasena\n    C-&gt;&gt;S: TCP/TLS JSON {accion: LOGIN, user, pass}\n    Note right of C: Cliente descarta pass de RAM\n    S-&gt;&gt;F: HTTP POST /api/v1/auth/login {user, pass}\n    Note right of S: Servidor Go descarta pass de RAM\n\n    alt Caso 1: Inicio de sesion correcto\n        F--&gt;&gt;S: HTTP 200 OK {token, rol, expiraEn}\n        S-&gt;&gt;S: Registra SesionUsuario en ConexionCliente\n        S--&gt;&gt;C: JSON {estado: 200, token, rol}\n        C--&gt;&gt;U: [OK] Sesion iniciada correctamente\n    else Caso 2: Contrasena incorrecta\n        F--&gt;&gt;S: HTTP 401 Unauthorized\n        S--&gt;&gt;C: JSON {estado: 401, error: \&quot;Credenciales invalidas\&quot;}\n        C--&gt;&gt;U: [ERROR 401] Credenciales invalidas\n    else Caso 3: FastAPI sin respuesta (Timeout &gt; 1000 ms)\n        F--xS: Timeout / Connection Refused\n        S--&gt;&gt;C: JSON {estado: 503, error: \&quot;Servicio de autenticacion no disponible\&quot;}\n        C--&gt;&gt;U: [ERROR 503] Servicio de autenticacion no disponible\n    end\n\n    Note over U,F: 4 y 5. Ejecucion de Operacion Protegida (Servidor Go valida la sesion)\n    U-&gt;&gt;C: Escribe mensaje o comando (/listar, /crear-sala)\n    C-&gt;&gt;S: TCP/TLS JSON {accion: ENVIAR, token, sala, contenido}\n    S-&gt;&gt;S: ConexionCliente.TieneSesionValida() y VerificarToken(token)\n\n    alt Caso 4: Sesion valida y vigente\n        S-&gt;&gt;S: SalaChat.DifundirMensaje() / Ejecuta operacion\n        S--&gt;&gt;C: JSON {estado: 200, mensaje: \&quot;Operacion completada\&quot;}\n        C--&gt;&gt;U: [OK] Muestra mensaje o resultado en consola\n    else Caso 5: Sesion vencida o token vacio\n        S--&gt;&gt;C: JSON {estado: 401, error: \&quot;Sesion vencida o no iniciada\&quot;}\n        C--&gt;&gt;U: [ERROR 401] Su sesion ha expirado, inicie sesion nuevamente\n    end&quot;,&#xa;  &quot;config&quot;: null,&#xa;  &quot;version&quot;: &quot;12&quot;&#xa;}" id="W_3Pm4uv-aq-2IPUCo3r-1">
+          <mxCell connectable="0" parent="1" style="group;transparentBounds=1;editIcon=1;lockedGroup=0;groupPadding=10;" vertex="1">
+            <mxGeometry as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Usuario (Empleado/Admin)" mermaidId="n:U" mermaidBaseStyle="html=1;shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};lifelineDashed=0;strokeWidth=2;rounded=1;absoluteArcSize=1;arcSize=12;lifelineColor=#28253D;fillColor=#FDF4FF;strokeColor=#E879F9;fontColor=#28253D;participant=seqActorStick;verticalAlign=bottom;align=center;spacingBottom=4;size=90;lifelineMirror=1;fontFamily=Recursive;fontSize=16;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Usuario (Empleado/Admin)" id="W_3Pm4uv-aq-2IPUCo3r-2">
+          <mxCell parent="W_3Pm4uv-aq-2IPUCo3r-1" style="html=1;shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};lifelineDashed=0;strokeWidth=2;rounded=1;absoluteArcSize=1;arcSize=12;lifelineColor=#28253D;fillColor=#FDF4FF;strokeColor=#E879F9;fontColor=#28253D;participant=seqActorStick;verticalAlign=bottom;align=center;spacingBottom=4;size=90;lifelineMirror=1;fontFamily=Recursive;fontSize=16;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="1672" width="214" x="30" y="30" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Cliente Go (UIApp/ClienteChat)" mermaidId="n:C" mermaidBaseStyle="html=1;shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};lifelineDashed=0;strokeWidth=2;rounded=1;absoluteArcSize=1;arcSize=12;lifelineColor=#28253D;fillColor=#F0FDFA;strokeColor=#2DD4BF;fontColor=#28253D;size=73;lifelineMirror=1;fontFamily=Recursive;fontSize=16;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Cliente Go (UIApp/ClienteChat)" id="W_3Pm4uv-aq-2IPUCo3r-3">
+          <mxCell parent="W_3Pm4uv-aq-2IPUCo3r-1" style="html=1;shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};lifelineDashed=0;strokeWidth=2;rounded=1;absoluteArcSize=1;arcSize=12;lifelineColor=#28253D;fillColor=none;strokeColor=default;fontColor=#28253D;size=73;lifelineMirror=1;fontFamily=Recursive;fontSize=16;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="1655" width="252" x="549" y="30" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Servidor Go (ServidorChat/ClienteAuth)" mermaidId="n:S" mermaidBaseStyle="html=1;shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};lifelineDashed=0;strokeWidth=2;rounded=1;absoluteArcSize=1;arcSize=12;lifelineColor=#28253D;fillColor=#FFF7ED;strokeColor=#FB923C;fontColor=#28253D;size=73;lifelineMirror=1;fontFamily=Recursive;fontSize=16;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Servidor Go (ServidorChat/ClienteAuth)" id="W_3Pm4uv-aq-2IPUCo3r-4">
+          <mxCell parent="W_3Pm4uv-aq-2IPUCo3r-1" style="html=1;shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};lifelineDashed=0;strokeWidth=2;rounded=1;absoluteArcSize=1;arcSize=12;lifelineColor=#28253D;fillColor=none;strokeColor=default;fontColor=#28253D;size=73;lifelineMirror=1;fontFamily=Recursive;fontSize=16;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="1655" width="319" x="1115" y="30" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Servicio FastAPI (:8000)" mermaidId="n:F" mermaidBaseStyle="html=1;shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};lifelineDashed=0;strokeWidth=2;rounded=1;absoluteArcSize=1;arcSize=12;lifelineColor=#28253D;fillColor=#ECFEFF;strokeColor=#22D3EE;fontColor=#28253D;size=73;lifelineMirror=1;fontFamily=Recursive;fontSize=16;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Servicio FastAPI (:8000)" id="W_3Pm4uv-aq-2IPUCo3r-5">
+          <mxCell parent="W_3Pm4uv-aq-2IPUCo3r-1" style="html=1;shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};lifelineDashed=0;strokeWidth=2;rounded=1;absoluteArcSize=1;arcSize=12;lifelineColor=#28253D;fillColor=none;strokeColor=light-dark(#22D3EE,#FFFFFF);fontColor=#28253D;size=73;lifelineMirror=1;fontFamily=Recursive;fontSize=16;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="1655" width="197" x="1570" y="30" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="alt" mermaidId="n:f0" mermaidBaseStyle="html=1;shape=umlFrame;dashed=1;fixDash=1;dashPattern=2 2;strokeWidth=2;pointerEvents=0;dropTarget=0;fillColor=#ffffff;strokeColor=#28253D;fontSize=16;align=center;verticalAlign=middle;fontFamily=Recursive;fontColor=#28253D;height=35;width=50;" mermaidBaseValue="alt" id="W_3Pm4uv-aq-2IPUCo3r-6">
+          <mxCell parent="W_3Pm4uv-aq-2IPUCo3r-1" style="html=1;shape=umlFrame;dashed=1;fixDash=1;dashPattern=2 2;strokeWidth=2;pointerEvents=0;dropTarget=0;fillColor=#ffffff;strokeColor=#28253D;fontSize=16;align=center;verticalAlign=middle;fontFamily=Recursive;fontColor=#28253D;height=35;width=50;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="625" width="1552" x="127" y="392" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="W_3Pm4uv-aq-2IPUCo3r-7" parent="W_3Pm4uv-aq-2IPUCo3r-6" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontFamily=Recursive;fontColor=#28253D;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="[Caso 1: Inicio de sesion correcto]" vertex="1">
+          <mxGeometry height="16" width="1498" x="54" y="2" as="geometry" />
+        </mxCell>
+        <mxCell id="W_3Pm4uv-aq-2IPUCo3r-8" parent="W_3Pm4uv-aq-2IPUCo3r-6" style="shape=line;dashed=1;fixDash=1;dashPattern=2 2;strokeColor=#28253D;" vertex="1">
+          <mxGeometry height="1" width="1552" y="264" as="geometry" />
+        </mxCell>
+        <mxCell id="W_3Pm4uv-aq-2IPUCo3r-9" parent="W_3Pm4uv-aq-2IPUCo3r-6" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontFamily=Recursive;fontColor=#28253D;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="[Caso 2: Contrasena incorrecta]" vertex="1">
+          <mxGeometry height="16" width="1552" y="266" as="geometry" />
+        </mxCell>
+        <mxCell id="W_3Pm4uv-aq-2IPUCo3r-10" parent="W_3Pm4uv-aq-2IPUCo3r-6" style="shape=line;dashed=1;fixDash=1;dashPattern=2 2;strokeColor=#28253D;" vertex="1">
+          <mxGeometry height="1" width="1552" y="447" as="geometry" />
+        </mxCell>
+        <mxCell id="W_3Pm4uv-aq-2IPUCo3r-11" parent="W_3Pm4uv-aq-2IPUCo3r-6" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontFamily=Recursive;fontColor=#28253D;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="[Caso 3: FastAPI sin respuesta (Timeout &gt; 1000 ms)]" vertex="1">
+          <mxGeometry height="16" width="1552" y="449" as="geometry" />
+        </mxCell>
+        <UserObject label="alt" mermaidId="n:f1" mermaidBaseStyle="html=1;shape=umlFrame;dashed=1;fixDash=1;dashPattern=2 2;strokeWidth=2;pointerEvents=0;dropTarget=0;fillColor=#ffffff;strokeColor=#28253D;fontSize=16;align=center;verticalAlign=middle;fontFamily=Recursive;fontColor=#28253D;height=35;width=50;" mermaidBaseValue="alt" id="W_3Pm4uv-aq-2IPUCo3r-12">
+          <mxCell parent="W_3Pm4uv-aq-2IPUCo3r-1" style="html=1;shape=umlFrame;dashed=1;fixDash=1;dashPattern=2 2;strokeWidth=2;pointerEvents=0;dropTarget=0;fillColor=#ffffff;strokeColor=#28253D;fontSize=16;align=center;verticalAlign=middle;fontFamily=Recursive;fontColor=#28253D;height=35;width=50;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="350" width="1335" x="127" y="1242" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="W_3Pm4uv-aq-2IPUCo3r-13" parent="W_3Pm4uv-aq-2IPUCo3r-12" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontFamily=Recursive;fontColor=#28253D;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="[Caso 4: Sesion valida y vigente]" vertex="1">
+          <mxGeometry height="16" width="1281" x="54" y="2" as="geometry" />
+        </mxCell>
+        <mxCell id="W_3Pm4uv-aq-2IPUCo3r-14" parent="W_3Pm4uv-aq-2IPUCo3r-12" style="shape=line;dashed=1;fixDash=1;dashPattern=2 2;strokeColor=#28253D;" vertex="1">
+          <mxGeometry height="1" width="1335" y="218" as="geometry" />
+        </mxCell>
+        <mxCell id="W_3Pm4uv-aq-2IPUCo3r-15" parent="W_3Pm4uv-aq-2IPUCo3r-12" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontFamily=Recursive;fontColor=#28253D;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="[Caso 5: Sesion vencida o token vacio]" vertex="1">
+          <mxGeometry height="16" width="1335" y="220" as="geometry" />
+        </mxCell>
+        <UserObject label="Ingresa usuario y contrasena" mermaidId="e:U-&gt;C#0" mermaidBaseStyle="endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="Ingresa usuario y contrasena" id="W_3Pm4uv-aq-2IPUCo3r-16">
+          <mxCell edge="1" parent="W_3Pm4uv-aq-2IPUCo3r-1" source="W_3Pm4uv-aq-2IPUCo3r-2" style="endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="W_3Pm4uv-aq-2IPUCo3r-3">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="406" y="196" />
+              </Array>
+              <mxPoint x="137" y="196" as="sourcePoint" />
+              <mxPoint x="675" y="196" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="TCP/TLS JSON {accion: LOGIN, user, pass}" mermaidId="e:C-&gt;S#0" mermaidBaseStyle="endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="TCP/TLS JSON {accion: LOGIN, user, pass}" id="W_3Pm4uv-aq-2IPUCo3r-17">
+          <mxCell edge="1" parent="W_3Pm4uv-aq-2IPUCo3r-1" source="W_3Pm4uv-aq-2IPUCo3r-3" style="endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="W_3Pm4uv-aq-2IPUCo3r-4">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="975" y="242" />
+              </Array>
+              <mxPoint x="675" y="242" as="sourcePoint" />
+              <mxPoint x="1275" y="242" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="HTTP POST /api/v1/auth/login {user, pass}" mermaidId="e:S-&gt;F#0" mermaidBaseStyle="endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="HTTP POST /api/v1/auth/login {user, pass}" id="W_3Pm4uv-aq-2IPUCo3r-18">
+          <mxCell edge="1" parent="W_3Pm4uv-aq-2IPUCo3r-1" source="W_3Pm4uv-aq-2IPUCo3r-4" style="endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="W_3Pm4uv-aq-2IPUCo3r-5">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1472" y="335" />
+              </Array>
+              <mxPoint x="1275" y="335" as="sourcePoint" />
+              <mxPoint x="1669" y="335" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="HTTP 200 OK {token, rol, expiraEn}" mermaidId="e:F-&gt;S#0" mermaidBaseStyle="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="HTTP 200 OK {token, rol, expiraEn}" id="W_3Pm4uv-aq-2IPUCo3r-19">
+          <mxCell edge="1" parent="W_3Pm4uv-aq-2IPUCo3r-1" source="W_3Pm4uv-aq-2IPUCo3r-5" style="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="W_3Pm4uv-aq-2IPUCo3r-4">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1472" y="473" />
+              </Array>
+              <mxPoint x="1669" y="473" as="sourcePoint" />
+              <mxPoint x="1275" y="473" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:S-&gt;S#0" mermaidBaseStyle="edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=1;endArrow=block;endSize=9;verticalAlign=bottom;align=center;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="" id="W_3Pm4uv-aq-2IPUCo3r-20">
+          <mxCell edge="1" parent="W_3Pm4uv-aq-2IPUCo3r-1" source="W_3Pm4uv-aq-2IPUCo3r-4" style="edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=1;endArrow=block;endSize=9;verticalAlign=bottom;align=center;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;rounded=0;" target="W_3Pm4uv-aq-2IPUCo3r-4">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1310" y="519" />
+                <mxPoint x="1314" y="531" />
+                <mxPoint x="1310" y="543" />
+              </Array>
+              <mxPoint x="1275" y="519" as="sourcePoint" />
+              <mxPoint x="1275" y="543" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="W_3Pm4uv-aq-2IPUCo3r-21" parent="W_3Pm4uv-aq-2IPUCo3r-1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Recursive;fontSize=16;fontColor=#28253D;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="Registra SesionUsuario en ConexionCliente" vertex="1">
+          <mxGeometry height="18" width="200" x="1175" y="493" as="geometry" />
+        </mxCell>
+        <UserObject label="JSON {estado: 200, token, rol}" mermaidId="e:S-&gt;C#0" mermaidBaseStyle="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="JSON {estado: 200, token, rol}" id="W_3Pm4uv-aq-2IPUCo3r-22">
+          <mxCell edge="1" parent="W_3Pm4uv-aq-2IPUCo3r-1" source="W_3Pm4uv-aq-2IPUCo3r-4" style="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="W_3Pm4uv-aq-2IPUCo3r-3">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="975" y="595" />
+              </Array>
+              <mxPoint x="1275" y="595" as="sourcePoint" />
+              <mxPoint x="675" y="595" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="[OK] Sesion iniciada correctamente" mermaidId="e:C-&gt;U#0" mermaidBaseStyle="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="[OK] Sesion iniciada correctamente" id="W_3Pm4uv-aq-2IPUCo3r-23">
+          <mxCell edge="1" parent="W_3Pm4uv-aq-2IPUCo3r-1" source="W_3Pm4uv-aq-2IPUCo3r-3" style="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="W_3Pm4uv-aq-2IPUCo3r-2">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="406" y="641" />
+              </Array>
+              <mxPoint x="675" y="641" as="sourcePoint" />
+              <mxPoint x="137" y="641" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="HTTP 401 Unauthorized" mermaidId="e:F-&gt;S#1" mermaidBaseStyle="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="HTTP 401 Unauthorized" id="W_3Pm4uv-aq-2IPUCo3r-24">
+          <mxCell edge="1" parent="W_3Pm4uv-aq-2IPUCo3r-1" source="W_3Pm4uv-aq-2IPUCo3r-5" style="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="W_3Pm4uv-aq-2IPUCo3r-4">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1472" y="732" />
+              </Array>
+              <mxPoint x="1669" y="732" as="sourcePoint" />
+              <mxPoint x="1275" y="732" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="JSON {estado: 401, error: &quot;Credenciales invalidas&quot;}" mermaidId="e:S-&gt;C#1" mermaidBaseStyle="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="JSON {estado: 401, error: &quot;Credenciales invalidas&quot;}" id="W_3Pm4uv-aq-2IPUCo3r-25">
+          <mxCell edge="1" parent="W_3Pm4uv-aq-2IPUCo3r-1" source="W_3Pm4uv-aq-2IPUCo3r-4" style="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="W_3Pm4uv-aq-2IPUCo3r-3">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="975" y="778" />
+              </Array>
+              <mxPoint x="1275" y="778" as="sourcePoint" />
+              <mxPoint x="675" y="778" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="[ERROR 401] Credenciales invalidas" mermaidId="e:C-&gt;U#1" mermaidBaseStyle="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="[ERROR 401] Credenciales invalidas" id="W_3Pm4uv-aq-2IPUCo3r-26">
+          <mxCell edge="1" parent="W_3Pm4uv-aq-2IPUCo3r-1" source="W_3Pm4uv-aq-2IPUCo3r-3" style="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="W_3Pm4uv-aq-2IPUCo3r-2">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="406" y="824" />
+              </Array>
+              <mxPoint x="675" y="824" as="sourcePoint" />
+              <mxPoint x="137" y="824" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Timeout / Connection Refused" mermaidId="e:F-&gt;S#2" mermaidBaseStyle="endArrow=cross;dashed=1;fixDash=1;dashPattern=3 3;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="Timeout / Connection Refused" id="W_3Pm4uv-aq-2IPUCo3r-27">
+          <mxCell edge="1" parent="W_3Pm4uv-aq-2IPUCo3r-1" source="W_3Pm4uv-aq-2IPUCo3r-5" style="endArrow=cross;dashed=1;fixDash=1;dashPattern=3 3;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="W_3Pm4uv-aq-2IPUCo3r-4">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1472" y="915" />
+              </Array>
+              <mxPoint x="1669" y="915" as="sourcePoint" />
+              <mxPoint x="1275" y="915" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="JSON {estado: 503, error: &quot;Servicio de autenticacion no disponible&quot;}" mermaidId="e:S-&gt;C#2" mermaidBaseStyle="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="JSON {estado: 503, error: &quot;Servicio de autenticacion no disponible&quot;}" id="W_3Pm4uv-aq-2IPUCo3r-28">
+          <mxCell edge="1" parent="W_3Pm4uv-aq-2IPUCo3r-1" source="W_3Pm4uv-aq-2IPUCo3r-4" style="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="W_3Pm4uv-aq-2IPUCo3r-3">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="975" y="961" />
+              </Array>
+              <mxPoint x="1275" y="961" as="sourcePoint" />
+              <mxPoint x="675" y="961" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="[ERROR 503] Servicio de autenticacion no disponible" mermaidId="e:C-&gt;U#2" mermaidBaseStyle="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="[ERROR 503] Servicio de autenticacion no disponible" id="W_3Pm4uv-aq-2IPUCo3r-29">
+          <mxCell edge="1" parent="W_3Pm4uv-aq-2IPUCo3r-1" source="W_3Pm4uv-aq-2IPUCo3r-3" style="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="W_3Pm4uv-aq-2IPUCo3r-2">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="406" y="1007" />
+              </Array>
+              <mxPoint x="675" y="1007" as="sourcePoint" />
+              <mxPoint x="137" y="1007" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Escribe mensaje o comando (/listar, /crear-sala)" mermaidId="e:U-&gt;C#1" mermaidBaseStyle="endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="Escribe mensaje o comando (/listar, /crear-sala)" id="W_3Pm4uv-aq-2IPUCo3r-30">
+          <mxCell edge="1" parent="W_3Pm4uv-aq-2IPUCo3r-1" source="W_3Pm4uv-aq-2IPUCo3r-2" style="endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="W_3Pm4uv-aq-2IPUCo3r-3">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="406" y="1110" />
+              </Array>
+              <mxPoint x="137" y="1110" as="sourcePoint" />
+              <mxPoint x="675" y="1110" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="TCP/TLS JSON {accion: ENVIAR, token, sala, contenido}" mermaidId="e:C-&gt;S#1" mermaidBaseStyle="endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="TCP/TLS JSON {accion: ENVIAR, token, sala, contenido}" id="W_3Pm4uv-aq-2IPUCo3r-31">
+          <mxCell edge="1" parent="W_3Pm4uv-aq-2IPUCo3r-1" source="W_3Pm4uv-aq-2IPUCo3r-3" style="endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="W_3Pm4uv-aq-2IPUCo3r-4">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="975" y="1156" />
+              </Array>
+              <mxPoint x="675" y="1156" as="sourcePoint" />
+              <mxPoint x="1275" y="1156" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:S-&gt;S#1" mermaidBaseStyle="edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=1;endArrow=block;endSize=9;verticalAlign=bottom;align=center;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="" id="W_3Pm4uv-aq-2IPUCo3r-32">
+          <mxCell edge="1" parent="W_3Pm4uv-aq-2IPUCo3r-1" source="W_3Pm4uv-aq-2IPUCo3r-4" style="edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=1;endArrow=block;endSize=9;verticalAlign=bottom;align=center;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;rounded=0;" target="W_3Pm4uv-aq-2IPUCo3r-4">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1310" y="1202" />
+                <mxPoint x="1314" y="1214" />
+                <mxPoint x="1310" y="1226" />
+              </Array>
+              <mxPoint x="1275" y="1202" as="sourcePoint" />
+              <mxPoint x="1275" y="1226" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="W_3Pm4uv-aq-2IPUCo3r-33" parent="W_3Pm4uv-aq-2IPUCo3r-1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Recursive;fontSize=16;fontColor=#28253D;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="ConexionCliente.TieneSesionValida() y VerificarToken(token)" vertex="1">
+          <mxGeometry height="18" width="200" x="1175" y="1176" as="geometry" />
+        </mxCell>
+        <UserObject label="" mermaidId="e:S-&gt;S#2" mermaidBaseStyle="edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=1;endArrow=block;endSize=9;verticalAlign=bottom;align=center;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="" id="W_3Pm4uv-aq-2IPUCo3r-34">
+          <mxCell edge="1" parent="W_3Pm4uv-aq-2IPUCo3r-1" source="W_3Pm4uv-aq-2IPUCo3r-4" style="edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=1;endArrow=block;endSize=9;verticalAlign=bottom;align=center;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;rounded=0;" target="W_3Pm4uv-aq-2IPUCo3r-4">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1310" y="1323" />
+                <mxPoint x="1314" y="1335" />
+                <mxPoint x="1310" y="1347" />
+              </Array>
+              <mxPoint x="1275" y="1323" as="sourcePoint" />
+              <mxPoint x="1275" y="1347" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="W_3Pm4uv-aq-2IPUCo3r-35" parent="W_3Pm4uv-aq-2IPUCo3r-1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Recursive;fontSize=16;fontColor=#28253D;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="SalaChat.DifundirMensaje() / Ejecuta operacion" vertex="1">
+          <mxGeometry height="18" width="200" x="1175" y="1297" as="geometry" />
+        </mxCell>
+        <UserObject label="JSON {estado: 200, mensaje: &quot;Operacion completada&quot;}" mermaidId="e:S-&gt;C#3" mermaidBaseStyle="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="JSON {estado: 200, mensaje: &quot;Operacion completada&quot;}" id="W_3Pm4uv-aq-2IPUCo3r-36">
+          <mxCell edge="1" parent="W_3Pm4uv-aq-2IPUCo3r-1" source="W_3Pm4uv-aq-2IPUCo3r-4" style="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="W_3Pm4uv-aq-2IPUCo3r-3">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="975" y="1399" />
+              </Array>
+              <mxPoint x="1275" y="1399" as="sourcePoint" />
+              <mxPoint x="675" y="1399" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="[OK] Muestra mensaje o resultado en consola" mermaidId="e:C-&gt;U#3" mermaidBaseStyle="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="[OK] Muestra mensaje o resultado en consola" id="W_3Pm4uv-aq-2IPUCo3r-37">
+          <mxCell edge="1" parent="W_3Pm4uv-aq-2IPUCo3r-1" source="W_3Pm4uv-aq-2IPUCo3r-3" style="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="W_3Pm4uv-aq-2IPUCo3r-2">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="406" y="1445" />
+              </Array>
+              <mxPoint x="675" y="1445" as="sourcePoint" />
+              <mxPoint x="137" y="1445" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="JSON {estado: 401, error: &quot;Sesion vencida o no iniciada&quot;}" mermaidId="e:S-&gt;C#4" mermaidBaseStyle="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="JSON {estado: 401, error: &quot;Sesion vencida o no iniciada&quot;}" id="W_3Pm4uv-aq-2IPUCo3r-38">
+          <mxCell edge="1" parent="W_3Pm4uv-aq-2IPUCo3r-1" source="W_3Pm4uv-aq-2IPUCo3r-4" style="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="W_3Pm4uv-aq-2IPUCo3r-3">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="975" y="1536" />
+              </Array>
+              <mxPoint x="1275" y="1536" as="sourcePoint" />
+              <mxPoint x="675" y="1536" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="[ERROR 401] Su sesion ha expirado, inicie sesion nuevamente" mermaidId="e:C-&gt;U#4" mermaidBaseStyle="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="[ERROR 401] Su sesion ha expirado, inicie sesion nuevamente" id="W_3Pm4uv-aq-2IPUCo3r-39">
+          <mxCell edge="1" parent="W_3Pm4uv-aq-2IPUCo3r-1" source="W_3Pm4uv-aq-2IPUCo3r-3" style="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="W_3Pm4uv-aq-2IPUCo3r-2">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="406" y="1582" />
+              </Array>
+              <mxPoint x="675" y="1582" as="sourcePoint" />
+              <mxPoint x="137" y="1582" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="1, 2 y 3. Flujo de Inicio de Sesion (La app Go nunca guarda la contrasena)" mermaidId="n:note0" mermaidBaseStyle="html=1;fillColor=#fff5ad;strokeColor=#FACC15;fontColor=#28253D;fontFamily=Recursive;fontSize=16;" mermaidBaseValue="1, 2 y 3. Flujo de Inicio de Sesion (La app Go nunca guarda la contrasena)" id="W_3Pm4uv-aq-2IPUCo3r-40">
+          <mxCell parent="W_3Pm4uv-aq-2IPUCo3r-1" style="html=1;fillColor=none;strokeColor=default;fontColor=#28253D;fontFamily=Recursive;fontSize=16;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="37" width="1582" x="112" y="113" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Cliente descarta pass de RAM" mermaidId="n:note1" mermaidBaseStyle="html=1;fillColor=#fff5ad;strokeColor=#FACC15;fontColor=#28253D;fontFamily=Recursive;fontSize=16;" mermaidBaseValue="Cliente descarta pass de RAM" id="W_3Pm4uv-aq-2IPUCo3r-41">
+          <mxCell parent="W_3Pm4uv-aq-2IPUCo3r-1" style="html=1;fillColor=none;strokeColor=light-dark(#FACC15, #ffffff);fontColor=#28253D;fontFamily=Recursive;fontSize=16;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="37" width="252" x="700" y="252" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Servidor Go descarta pass de RAM" mermaidId="n:note2" mermaidBaseStyle="html=1;fillColor=#fff5ad;strokeColor=#FACC15;fontColor=#28253D;fontFamily=Recursive;fontSize=16;" mermaidBaseValue="Servidor Go descarta pass de RAM" id="W_3Pm4uv-aq-2IPUCo3r-42">
+          <mxCell parent="W_3Pm4uv-aq-2IPUCo3r-1" style="html=1;fillColor=none;strokeColor=light-dark(#FACC15,#FFFFFF);fontColor=#28253D;fontFamily=Recursive;fontSize=16;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="37" width="319" x="1300" y="345" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="4 y 5. Ejecucion de Operacion Protegida (Servidor Go valida la sesion)" mermaidId="n:note3" mermaidBaseStyle="html=1;fillColor=#fff5ad;strokeColor=#FACC15;fontColor=#28253D;fontFamily=Recursive;fontSize=16;" mermaidBaseValue="4 y 5. Ejecucion de Operacion Protegida (Servidor Go valida la sesion)" id="W_3Pm4uv-aq-2IPUCo3r-43">
+          <mxCell parent="W_3Pm4uv-aq-2IPUCo3r-1" style="html=1;fillColor=none;strokeColor=light-dark(#FACC15,#FFFFFF);fontColor=#28253D;fontFamily=Recursive;fontSize=16;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="37" width="1582" x="112" y="1027" as="geometry" />
+          </mxCell>
+        </UserObject>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
