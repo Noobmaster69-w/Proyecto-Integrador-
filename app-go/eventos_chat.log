@@ -1,0 +1,14 @@
+[2026-12-07 00:31:09.285] Servidor iniciado en [::]:8080 (TCP)
+[2026-12-07 00:47:56.921] Login fallido usuario=admin codigo=401 latencia=103ms
+[2026-12-07 00:48:07.924] Login fallido usuario=admin codigo=401 latencia=2ms
+[2026-12-07 00:48:16.163] Cliente eliminado id=cli-1 usuario=
+[2026-12-07 16:55:16.865] Login fallido usuario= codigo=401 latencia=0ms
+[2026-12-07 17:01:43.330] Login exitoso usuario=Andres rol=Administrador latencia=257ms
+[2026-12-07 17:02:15.606] Mensaje difundido sala=General remitente=Andres bytes=12 latencia=0ms
+[2026-12-07 17:02:36.930] Cliente eliminado id=cli-2 usuario=Andres
+[2026-12-07 17:03:48.012] Login exitoso usuario=Bryan rol=Empleado latencia=219ms
+[2026-12-07 17:04:54.710] Mensaje difundido sala=General remitente=Bryan bytes=4 latencia=0ms
+[2026-12-07 17:05:38.619] Cliente eliminado id=cli-3 usuario=Bryan
+[2026-12-07 17:05:49.786] Login exitoso usuario=Andres rol=Administrador latencia=217ms
+[2026-12-07 17:27:50.146] Cliente eliminado id=cli-4 usuario=Andres
+[2026-12-07 17:28:18.070] Login exitoso usuario=Juan rol=Empleado latencia=202ms
