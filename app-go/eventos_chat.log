@@ -12,3 +12,28 @@
 [2026-12-07 17:05:49.786] Login exitoso usuario=Andres rol=Administrador latencia=217ms
 [2026-12-07 17:27:50.146] Cliente eliminado id=cli-4 usuario=Andres
 [2026-12-07 17:28:18.070] Login exitoso usuario=Juan rol=Empleado latencia=202ms
+[2026-12-07 18:36:34.280] Cliente eliminado id=cli-5 usuario=Juan
+[2026-12-07 19:04:04.493] Servidor iniciado en [::]:8080 (TCP)
+[2026-12-07 19:09:44.332] Login exitoso usuario=Andres rol=Administrador latencia=381ms
+[2026-12-07 19:21:08.555] Sala creada nombre=Demo admin=Andres
+[2026-12-07 20:05:01.987] Cliente eliminado id=cli-2 usuario=
+[2026-12-07 20:05:57.198] Login exitoso usuario=Bryan rol=Empleado latencia=416ms
+[2026-12-07 20:06:48.414] Cliente eliminado id=cli-1 usuario=Andres
+[2026-12-07 20:07:25.032] Login exitoso usuario=Andres rol=Administrador latencia=209ms
+[2026-12-07 20:07:32.921] Mensaje difundido sala=Demo remitente=Andres bytes=4 latencia=0ms
+[2026-12-07 20:07:53.533] Mensaje difundido sala=Demo remitente=Bryan bytes=4 latencia=0ms
+[2026-12-07 20:08:02.840] Mensaje difundido sala=Demo remitente=Andres bytes=16 latencia=0ms
+[2026-12-07 20:11:48.335] Cliente eliminado id=cli-4 usuario=Andres
+[2026-12-07 20:12:00.404] Login exitoso usuario=Andres rol=Administrador latencia=206ms
+[2026-12-07 20:12:36.420] Cliente eliminado id=cli-3 usuario=Bryan
+[2026-12-07 20:12:55.685] Login exitoso usuario=Bryan rol=Empleado latencia=431ms
+[2026-12-07 20:12:58.656] Mensaje difundido sala=General remitente=Andres bytes=4 latencia=0ms
+[2026-12-07 20:13:05.050] Mensaje difundido sala=General remitente=Andres bytes=13 latencia=0ms
+[2026-12-07 20:13:18.961] Mensaje difundido sala=General remitente=Bryan bytes=8 latencia=0ms
+[2026-12-07 20:15:56.791] Cliente eliminado id=cli-6 usuario=Bryan
+[2026-12-07 20:15:56.791] Usuario expulsado objetivo=Bryan admin=Andres
+[2026-12-07 20:20:53.509] Cliente eliminado id=cli-5 usuario=Andres
+[2026-12-07 20:21:14.063] Login fallido usuario=Bryan codigo=401 latencia=402ms
+[2026-12-07 20:22:46.947] Login fallido usuario=Andres codigo=401 latencia=204ms
+[2026-12-07 20:27:02.039] Cliente eliminado id=cli-8 usuario=
+[2026-12-07 20:51:19.881] Cliente eliminado id=cli-9 usuario=
