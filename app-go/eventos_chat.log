@@ -37,3 +37,22 @@
 [2026-12-07 20:22:46.947] Login fallido usuario=Andres codigo=401 latencia=204ms
 [2026-12-07 20:27:02.039] Cliente eliminado id=cli-8 usuario=
 [2026-12-07 20:51:19.881] Cliente eliminado id=cli-9 usuario=
+[2026-12-07 20:52:28.502] Cliente eliminado id=cli-7 usuario=
+[2026-12-07 21:01:03.574] Login fallido usuario= codigo=401 latencia=0ms
+[2026-12-07 21:01:12.617] Login exitoso usuario=Andres rol=Administrador latencia=204ms
+[2026-12-07 21:01:20.482] Login exitoso usuario=Bryan rol=Empleado latencia=443ms
+[2026-12-07 21:01:25.196] Login fallido usuario=12345678 codigo=401 latencia=0ms
+[2026-12-07 21:01:37.328] Login exitoso usuario=Juan rol=Empleado latencia=440ms
+[2026-12-07 21:01:46.280] Mensaje difundido sala=General remitente=Andres bytes=14 latencia=0ms
+[2026-12-07 21:02:19.377] Mensaje difundido sala=General remitente=Bryan bytes=7 latencia=0ms
+[2026-12-07 21:03:17.180] Mensaje difundido sala=General remitente=Juan bytes=4 latencia=1ms
+[2026-12-07 21:03:22.305] Mensaje difundido sala=General remitente=Andres bytes=42 latencia=0ms
+[2026-12-07 21:03:25.440] Mensaje difundido sala=General remitente=Andres bytes=8 latencia=0ms
+[2026-12-07 21:03:56.823] Mensaje difundido sala=General remitente=Juan bytes=2 latencia=0ms
+[2026-12-07 21:05:33.912] Mensaje difundido sala=General remitente=Bryan bytes=7 latencia=0ms
+[2026-12-07 21:06:20.126] Cliente eliminado id=cli-12 usuario=Bryan
+[2026-12-07 21:06:38.790] Login exitoso usuario=Bryan rol=Empleado latencia=434ms
+[2026-12-07 21:08:45.202] Mensaje difundido sala=General remitente=Juan bytes=4 latencia=0ms
+[2026-12-07 21:08:53.148] Mensaje difundido sala=General remitente=Bryan bytes=10 latencia=1ms
+[2026-12-07 21:09:03.049] Mensaje difundido sala=General remitente=Bryan bytes=9 latencia=0ms
+[2026-12-07 21:14:03.893] Cliente eliminado id=cli-10 usuario=Juan
