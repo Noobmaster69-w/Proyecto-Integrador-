@@ -72,3 +72,9 @@
 [2026-12-09 23:00:09.321] Cliente eliminado id=cli-7 usuario=
 [2026-12-09 23:00:55.686] Cliente eliminado id=cli-6 usuario=
 [2026-12-09 23:08:55.854] Login exitoso usuario=Andres rol=Administrador latencia=436ms
+[2026-12-09 23:14:04.540] Cliente eliminado id=cli-8 usuario=Andres
+[2026-12-10 17:16:19.019] Servidor iniciado en [::]:8080 (TCP)
+[2026-12-10 17:16:34.732] Login exitoso usuario=Andres rol=Administrador latencia=833ms
+[2026-12-10 17:17:41.551] Mensaje difundido sala=General remitente=Andres bytes=10 latencia=0ms
+[2026-12-10 17:56:41.633] Cliente eliminado id=cli-1 usuario=Andres
+[2026-12-10 17:56:42.097] Login exitoso usuario=Andres rol=Administrador latencia=458ms
