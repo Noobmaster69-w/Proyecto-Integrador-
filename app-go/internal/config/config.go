@@ -12,6 +12,7 @@ type Config struct {
 	ServerBindHost        string
 	ChatServerHost        string
 	ChatServerPort        string
+	GUIAddr               string
 	FastAPIURL            string
 	AuthTimeoutMs         int
 	MaxMsgBytes           int
@@ -60,6 +61,7 @@ func CargarConfig() Config {
 		ServerBindHost:        obtenerEnvString("SERVER_BIND_HOST", "0.0.0.0"),
 		ChatServerHost:        obtenerEnvString("CHAT_SERVER_HOST", "127.0.0.1"),
 		ChatServerPort:        obtenerEnvString("CHAT_SERVER_PORT", "8080"),
+		GUIAddr:               obtenerEnvString("GUI_ADDR", "127.0.0.1:8090"),
 		FastAPIURL:            obtenerEnvString("FASTAPI_URL", "http://127.0.0.1:8000"),
 		AuthTimeoutMs:         obtenerEnvInt("AUTH_TIMEOUT_MS", 1000),
 		MaxMsgBytes:           obtenerEnvInt("MAX_MSG_BYTES", 1024),

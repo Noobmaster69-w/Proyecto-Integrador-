@@ -1,0 +1,450 @@
+/* Paleta Blanco + Naranja KTM (Modo Claro) y Negro + Naranja KTM (Modo Oscuro) — Accesible RNF-05 */
+:root {
+  --fondo: #f5f5f5;
+  --superficie: #ffffff;
+  --panel-interno: #fafafa;
+  --texto: #111111;
+  --texto-secundario: #333333;
+  --acento-texto: #b84200;
+  --borde: #d4d4d8;
+  --borde-fuerte: #111111;
+  --ktm: #ff6600;
+  --ktm-hover: #e65c00;
+  --ktm-texto: #000000;
+  --header-bg: #ffffff;
+  --header-texto: #111111;
+  --header-sub: #333333;
+  --peligro: #b91c1c;
+  --peligro-hover: #991b1b;
+  --peligro-texto: #ffffff;
+  --ok-fondo: #ecfdf5;
+  --ok-borde: #047857;
+  --ok-texto: #065f46;
+  --err-fondo: #fef2f2;
+  --err-borde: #b91c1c;
+  --err-texto: #991b1b;
+  --info-fondo: #fff7ed;
+  --info-borde: #ff6600;
+  --info-texto: #9a3412;
+  --foco: #111111;
+}
+
+body.modo-oscuro {
+  --fondo: #0d0d0d;
+  --superficie: #161618;
+  --panel-interno: #111113;
+  --texto: #ffffff;
+  --texto-secundario: #d4d4d8;
+  --acento-texto: #ff7a1a;
+  --borde: #3a3a40;
+  --borde-fuerte: #ff6600;
+  --ktm: #ff6600;
+  --ktm-hover: #ff7a1a;
+  --ktm-texto: #000000;
+  --header-bg: #080809;
+  --header-texto: #ffffff;
+  --header-sub: #ff7a1a;
+  --peligro: #ff5a5a;
+  --peligro-hover: #ff3b3b;
+  --peligro-texto: #000000;
+  --ok-fondo: #0d0d0d;
+  --ok-borde: #4ade80;
+  --ok-texto: #4ade80;
+  --err-fondo: #0d0d0d;
+  --err-borde: #ff5a5a;
+  --err-texto: #ff5a5a;
+  --info-fondo: #0d0d0d;
+  --info-borde: #ff6600;
+  --info-texto: #ff7a1a;
+  --foco: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  background-color: var(--fondo);
+  color: var(--texto);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+/* Foco altamente visible para navegacion 100% por teclado (RNF-05) */
+:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--ktm);
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--ktm);
+  color: var(--ktm-texto);
+  padding: 0.75rem 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  left: 0.5rem;
+  top: 0.5rem;
+}
+
+.oculto {
+  display: none !important;
+}
+
+.barra-superior {
+  background-color: var(--header-bg);
+  color: var(--header-texto);
+  padding: 1rem 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  border-top: 6px solid var(--ktm);
+  border-bottom: 3px solid var(--ktm);
+}
+
+.barra-superior h1 {
+  margin: 0;
+  font-size: 1.35rem;
+  letter-spacing: 0.01em;
+}
+
+.subtitulo {
+  margin: 0.2rem 0 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--header-sub);
+}
+
+.controles-globales {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.btn-tema {
+  background-color: var(--superficie);
+  color: var(--texto);
+  border: 2px solid var(--ktm);
+  padding: 0.5rem 0.95rem;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-tema:hover {
+  background-color: var(--ktm);
+  color: var(--ktm-texto);
+}
+
+.badge-usuario {
+  background-color: var(--ktm);
+  color: var(--ktm-texto);
+  border: 2px solid var(--ktm);
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.nav-principal {
+  background-color: var(--superficie);
+  border-bottom: 2px solid var(--borde);
+  padding: 0.65rem 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.nav-btn {
+  background-color: var(--superficie);
+  color: var(--texto);
+  border: 2px solid var(--borde);
+  padding: 0.55rem 0.95rem;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.nav-btn:hover {
+  border-color: var(--ktm);
+}
+
+.nav-btn.activo {
+  background-color: var(--ktm);
+  color: var(--ktm-texto);
+  border-color: var(--ktm);
+}
+
+.nav-btn.nav-salir {
+  margin-left: auto;
+  border-color: var(--peligro);
+  color: var(--peligro);
+}
+
+.nav-btn.nav-salir.activo {
+  background-color: var(--peligro);
+  color: var(--peligro-texto);
+  border-color: var(--peligro);
+}
+
+.contenedor {
+  max-width: 920px;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+}
+
+.alerta {
+  padding: 0.9rem 1.1rem;
+  border-radius: 6px;
+  border: 2px solid;
+  border-left-width: 6px;
+  margin-bottom: 1.2rem;
+  font-weight: 700;
+}
+
+.alerta.ok {
+  background-color: var(--ok-fondo);
+  border-color: var(--ok-borde);
+  color: var(--ok-texto);
+}
+
+.alerta.error {
+  background-color: var(--err-fondo);
+  border-color: var(--err-borde);
+  color: var(--err-texto);
+}
+
+.alerta.info {
+  background-color: var(--info-fondo);
+  border-color: var(--info-borde);
+  color: var(--info-texto);
+}
+
+.tarjeta {
+  background-color: var(--superficie);
+  border: 2px solid var(--borde);
+  border-top: 5px solid var(--ktm);
+  border-radius: 8px;
+  padding: 1.5rem;
+}
+
+.tarjeta h2 {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  font-size: 1.25rem;
+  color: var(--texto);
+}
+
+#nombre-sala-actual {
+  color: var(--acento-texto);
+}
+
+.descripcion {
+  color: var(--texto-secundario);
+  margin-top: 0;
+  margin-bottom: 1.2rem;
+}
+
+.campo {
+  margin-bottom: 1rem;
+}
+
+.fila-campos {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 640px) {
+  .fila-campos {
+    grid-template-columns: 1fr;
+  }
+}
+
+label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="number"],
+textarea {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  font-size: 1rem;
+  font-family: inherit;
+  border: 2px solid var(--borde);
+  border-radius: 4px;
+  background-color: var(--panel-interno);
+  color: var(--texto);
+}
+
+input:focus,
+textarea:focus {
+  border-color: var(--ktm);
+}
+
+.ayuda {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.88rem;
+  color: var(--texto-secundario);
+}
+
+.barra-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: flex-end;
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--borde);
+}
+
+.campo-inline {
+  flex: 1;
+  min-width: 220px;
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+button {
+  font-family: inherit;
+}
+
+.btn-primario,
+.btn-secundario,
+.btn-peligro {
+  padding: 0.65rem 1.25rem;
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: 4px;
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+
+.btn-primario {
+  background-color: var(--ktm);
+  color: var(--ktm-texto);
+  border-color: var(--ktm);
+}
+
+.btn-primario:hover {
+  background-color: var(--ktm-hover);
+  border-color: var(--ktm-hover);
+}
+
+.btn-secundario {
+  background-color: var(--superficie);
+  color: var(--texto);
+  border-color: var(--borde-fuerte);
+}
+
+.btn-secundario:hover {
+  border-color: var(--ktm);
+  color: var(--acento-texto);
+}
+
+.btn-peligro {
+  background-color: var(--peligro);
+  color: var(--peligro-texto);
+  border-color: var(--peligro);
+}
+
+.btn-peligro:hover {
+  background-color: var(--peligro-hover);
+  border-color: var(--peligro-hover);
+}
+
+.panel-mensajes {
+  border: 2px solid var(--borde);
+  border-radius: 6px;
+  padding: 0.9rem;
+  height: 290px;
+  overflow-y: auto;
+  margin-bottom: 1rem;
+  background-color: var(--panel-interno);
+}
+
+.mensaje-item {
+  background-color: var(--superficie);
+  border: 1px solid var(--borde);
+  border-left: 4px solid var(--ktm);
+  border-radius: 4px;
+  padding: 0.55rem 0.75rem;
+  margin-bottom: 0.55rem;
+}
+
+.mensaje-meta {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--acento-texto);
+}
+
+.mensaje-texto {
+  margin: 0.25rem 0 0;
+  word-break: break-word;
+}
+
+.panel-resultado {
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 2px solid var(--borde);
+  border-left: 4px solid var(--ktm);
+  border-radius: 6px;
+  background-color: var(--panel-interno);
+  white-space: pre-wrap;
+}
+
+.vacio {
+  color: var(--texto-secundario);
+  font-style: italic;
+  margin: 0;
+}
+
+.tabla-historial {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--superficie);
+}
+
+.tabla-historial th,
+.tabla-historial td {
+  border: 1px solid var(--borde);
+  padding: 0.5rem 0.65rem;
+  text-align: left;
+}
+
+.tabla-historial th {
+  background-color: var(--ktm);
+  color: var(--ktm-texto);
+}
+
+.pie {
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.9rem;
+  color: var(--texto-secundario);
+}

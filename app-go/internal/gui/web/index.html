@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plataforma de Chat Empresarial – UIDE</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <header class="barra-superior" role="banner">
+    <div class="marca">
+      <h1>Chat Empresarial Distribuido – UIDE</h1>
+      <p id="estado-servidor" class="subtitulo">Servidor destino: cargando...</p>
+    </div>
+    <div class="controles-globales">
+      <button type="button" id="btn-tema" class="btn-tema" aria-pressed="false">
+        Modo oscuro
+      </button>
+      <div id="badge-usuario" class="badge-usuario oculto" aria-live="polite"></div>
+    </div>
+  </header>
+
+  <nav id="nav-principal" class="nav-principal oculto" aria-label="Pantallas de la aplicacion">
+    <button type="button" class="nav-btn activo" data-vista="vista-chat" aria-current="page">
+      Mensajes
+    </button>
+    <button type="button" class="nav-btn" data-vista="vista-listar">
+      Salas y usuarios
+    </button>
+    <button type="button" class="nav-btn" data-vista="vista-historial">
+      Historial
+    </button>
+    <button type="button" class="nav-btn" data-vista="vista-crear-sala">
+      Crear sala
+    </button>
+    <button type="button" class="nav-btn" data-vista="vista-expulsar">
+      Expulsar usuario
+    </button>
+    <button type="button" class="nav-btn nav-salir" data-vista="vista-cerrar-sesion">
+      Cerrar sesión
+    </button>
+  </nav>
+
+  <main id="contenido-principal" class="contenedor" tabindex="-1">
+    <!-- Banner accesible de mensajes de estado y error (A.4) -->
+    <div id="alerta-global" class="alerta oculto" role="alert" aria-live="assertive"></div>
+
+    <!-- PANTALLA 1: INICIO DE SESION (RF-SW-02.1) -->
+    <section id="vista-login" class="tarjeta" aria-labelledby="titulo-login">
+      <h2 id="titulo-login">Inicio de sesión</h2>
+      <p class="descripcion">
+        Ingrese sus credenciales corporativas. La autenticación se valida mediante el servicio FastAPI.
+      </p>
+      <form id="form-login" novalidate>
+        <div class="campo">
+          <label for="login-usuario">Usuario</label>
+          <input id="login-usuario" name="usuario" type="text" autocomplete="username" placeholder="Ej. admin_demo">
+        </div>
+        <div class="campo">
+          <label for="login-password">Contraseña</label>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Ingrese su contraseña">
+          <small class="ayuda">La contraseña se mantiene oculta y no se almacena en la aplicación.</small>
+        </div>
+        <div class="acciones">
+          <button type="submit" id="btn-iniciar-sesion" class="btn-primario">Iniciar sesión</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- PANTALLA 2: ENVIAR Y RECIBIR MENSAJES / CAMBIAR DE SALA (RF-SW-02.2 y RF-SW-02.3) -->
+    <section id="vista-chat" class="tarjeta oculto" aria-labelledby="titulo-chat">
+      <div class="encabezado-seccion">
+        <h2 id="titulo-chat">Mensajes en tiempo real – Sala: <span id="nombre-sala-actual">General</span></h2>
+      </div>
+
+      <form id="form-unirse" class="barra-inline" novalidate>
+        <div class="campo-inline">
+          <label for="unirse-sala">Cambiar a sala</label>
+          <input id="unirse-sala" name="sala" type="text" placeholder="Ej. General o Redes">
+        </div>
+        <button type="submit" class="btn-secundario">Unirse a sala</button>
+      </form>
+
+      <div id="lista-mensajes" class="panel-mensajes" role="log" aria-live="polite" aria-label="Mensajes de la sala">
+        <p class="vacio">Aún no hay mensajes en esta sesión.</p>
+      </div>
+
+      <form id="form-enviar" novalidate>
+        <div class="campo">
+          <label for="mensaje-contenido">Nuevo mensaje</label>
+          <textarea id="mensaje-contenido" name="contenido" rows="3" placeholder="Escriba su mensaje (máximo 1024 bytes)"></textarea>
+          <small id="contador-bytes" class="ayuda">0 / 1024 bytes</small>
+        </div>
+        <div class="acciones">
+          <button type="submit" id="btn-enviar" class="btn-primario">Enviar</button>
+          <button type="button" id="btn-limpiar-mensaje" class="btn-secundario">Limpiar</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- PANTALLA 3: LISTAR SALAS Y USUARIOS CONECTADOS (RF-SW-02.4) -->
+    <section id="vista-listar" class="tarjeta oculto" aria-labelledby="titulo-listar">
+      <h2 id="titulo-listar">Salas activas y usuarios conectados</h2>
+      <p class="descripcion">
+        Consulte en tiempo real las salas disponibles y los usuarios con sesión activa en el servidor Go.
+      </p>
+      <div class="acciones">
+        <button type="button" id="btn-actualizar-listado" class="btn-primario">Actualizar listado</button>
+      </div>
+      <div id="resultado-listado" class="panel-resultado" aria-live="polite">
+        Presione "Actualizar listado" para consultar el servidor.
+      </div>
+    </section>
+
+    <!-- PANTALLA 4: CONSULTAR HISTORIAL BASICO (RF-SW-02.7) -->
+    <section id="vista-historial" class="tarjeta oculto" aria-labelledby="titulo-historial">
+      <h2 id="titulo-historial">Historial básico de mensajes</h2>
+      <p class="descripcion">
+        Recupere los mensajes recientes almacenados en memoria para una sala específica.
+      </p>
+      <form id="form-historial" novalidate>
+        <div class="fila-campos">
+          <div class="campo">
+            <label for="historial-sala">Sala a consultar</label>
+            <input id="historial-sala" name="sala" type="text" placeholder="Ej. General">
+          </div>
+          <div class="campo">
+            <label for="historial-limite">Cantidad máxima de mensajes</label>
+            <input id="historial-limite" name="limite" type="number" value="20" min="1" max="50">
+          </div>
+        </div>
+        <div class="acciones">
+          <button type="submit" class="btn-primario">Consultar historial</button>
+        </div>
+      </form>
+      <div id="resultado-historial" class="panel-resultado" aria-live="polite">
+        Ingrese la sala y presione "Consultar historial".
+      </div>
+    </section>
+
+    <!-- PANTALLA 5: CREAR SALA DEPARTAMENTAL [SOLO ADMIN] (RF-SW-02.5) -->
+    <section id="vista-crear-sala" class="tarjeta oculto" aria-labelledby="titulo-crear-sala">
+      <h2 id="titulo-crear-sala">Crear sala departamental (Solo Administrador)</h2>
+      <p class="descripcion">
+        Registre una nueva sala sin espacios (entre 2 y 30 caracteres). Si su rol es Empleado, el servidor rechazará la operación con error 403.
+      </p>
+      <form id="form-crear-sala" novalidate>
+        <div class="campo">
+          <label for="crear-sala-nombre">Nombre de la nueva sala</label>
+          <input id="crear-sala-nombre" name="sala" type="text" placeholder="Ej. Redes">
+        </div>
+        <div class="acciones">
+          <button type="submit" class="btn-primario">Crear sala</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- PANTALLA 6: EXPULSAR USUARIO [SOLO ADMIN] (RF-SW-02.6) -->
+    <section id="vista-expulsar" class="tarjeta oculto" aria-labelledby="titulo-expulsar">
+      <h2 id="titulo-expulsar">Expulsar usuario conectado (Solo Administrador)</h2>
+      <p class="descripcion">
+        Desconecte inmediatamente a un usuario activo del servidor. Requiere rol Administrador.
+      </p>
+      <form id="form-expulsar" novalidate>
+        <div class="campo">
+          <label for="expulsar-usuario">Nombre del usuario a expulsar</label>
+          <input id="expulsar-usuario" name="objetivo" type="text" placeholder="Ej. empleado_demo">
+        </div>
+        <div class="acciones">
+          <button type="submit" class="btn-peligro">Expulsar usuario</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- PANTALLA 7: CIERRE DE SESION -->
+    <section id="vista-cerrar-sesion" class="tarjeta oculto" aria-labelledby="titulo-cerrar-sesion">
+      <h2 id="titulo-cerrar-sesion">Cerrar sesión</h2>
+      <p class="descripcion">
+        Al cerrar sesión se notificará al servidor Go, se cerrará el socket TCP y se limpiará su token en memoria.
+      </p>
+      <div class="acciones">
+        <button type="button" id="btn-confirmar-logout" class="btn-peligro">Cerrar sesión</button>
+        <button type="button" id="btn-cancelar-logout" class="btn-secundario">Volver a mensajes</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>Grupo 1 – Curso 3° B UIDE | Accesible por teclado (Tab / Enter) | Tema Claro y Oscuro de Alto Contraste</p>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
