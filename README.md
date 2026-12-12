@@ -87,11 +87,12 @@ Por seguridad, el repositorio no contiene archivos `.env`, contraseñas ni token
 
 Estos usuarios ficticios se utilizan exclusivamente para pruebas locales y deben registrarse en el endpoint `POST /api/v1/auth/register` desde `http://127.0.0.1:8000/docs` al iniciar `auth-service` por primera vez:
 
+## Credenciales de prueba
 | Usuario | Contraseña de prueba | Rol |
 | :--- | :--- | :--- |
-| `admin_demo` | `DemoPassword2026!` | `Administrador` |
-| `empleado_demo` | `DemoPassword2026!` | `Empleado` |
-
+| `Andres` | `12345678` | `Administrador` |
+| `Bryan` | `12345678` | `Empleado` |
+| `Juan` | `12345678` | `Empleado` |
 ---
 
 ## 6. Instalación y Ejecución (Servidor e Interfaz Gráfica)
